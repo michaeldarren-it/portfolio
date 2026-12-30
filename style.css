@@ -94,7 +94,7 @@ nav a:hover, nav a[aria-current] { text-decoration: underline 1px; text-underlin
 .sun:focus-visible { outline-color: var(--on-sky); }
 .clouds { left: -10%; top: 6%; width: 120%; height: 46%; fill: var(--cloud); opacity: 0.8; transform: translate(calc(var(--p) * -9%), calc(var(--p) * -6svh)); }
 [data-sky="night"] .clouds { opacity: 0.35; }
-.far { left: 0; bottom: 22%; width: 100%; height: 46%; fill: var(--far); transform: translateY(calc(var(--p) * -5svh)); }
+.far { left: 0; bottom: 22%; width: 100%; height: 46%; overflow: visible; fill: var(--far); transform: translateY(calc(var(--p) * -5svh)); }
 .mid { left: 0; bottom: 2%; width: 100%; height: 48%; transform: translateY(calc(var(--p) * -18svh)); }
 .mid path { fill: color-mix(in oklab, var(--mid), var(--ground) calc(var(--j) * 11%)); }
 .intro { left: 0; right: 0; top: 17%; pointer-events: none; opacity: calc(1 - var(--p) * 2.4); transform: translateY(calc(var(--p) * -26svh)); }
@@ -104,7 +104,7 @@ nav a:hover, nav a[aria-current] { text-decoration: underline 1px; text-underlin
 .intro .btn.primary { background: var(--on-sky); border-color: transparent; color: var(--off-sky); }
 .intro .btn.primary:hover { background: color-mix(in srgb, var(--on-sky), var(--off-sky) 14%); }
 .intro .btn:not(.primary) { color: var(--ink); }
-#board { right: max(32px, 50vw - 640px); bottom: calc(17% + 4px); width: min(54vw, 92svh, 760px); overflow: visible; transform: translateY(calc(var(--p) * -34svh)) scale(calc(1 + var(--p) * 0.16)); transform-origin: 50% 100%; }
+#board { right: max(32px, 50vw - 640px); bottom: calc(17% + 4px); width: min(54vw, 84svh, 760px); overflow: visible; transform: translateY(calc(var(--p) * -34svh)) scale(calc(1 + var(--p) * 0.16)); transform-origin: 50% 100%; }
 .ground { left: 0; right: 0; top: 83%; height: 130svh; background: var(--ground); color: #eef4f0; transform: translateY(calc(var(--p) * -100svh)); }
 .ground-edge { position: absolute; left: 0; bottom: calc(100% - 1px); width: 100%; height: 11svh; fill: var(--ground); }
 .palms { position: absolute; left: 32%; bottom: calc(100% + 1svh); width: 34svh; fill: #12352a; }
