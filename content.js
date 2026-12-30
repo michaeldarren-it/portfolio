@@ -9,14 +9,14 @@ const CONTENT = {
   ],
 
   story: [
-    "I got into IT because I like playing games and spending time on the PC. In 2021 that took me to Petra Christian University, where I studied AI. I finished in 2026.",
-    "Now I work as [your role] at [your company] and take on freelance projects in my spare time. I build websites for small businesses, and I still code for fun.",
+    "I’m a full-stack web developer based in Bali. I studied AI at Petra Christian University from 2021 to 2026. I now work as [your role] at [your company] and take on freelance projects alongside it.",
+    "I build systems for daily work, from stock and checkout for a shop to match scheduling for a badminton club. I take that seriously. I learn how the work is done before I write code, I check the details, and I finish what I commit to. I work independently and take responsibility for the result.",
   ],
   facts: [
     { label: "Based in", value: "Bali, Indonesia" },
     { label: "Studied", value: "AI at Petra Christian University, 2021 to 2026" },
     { label: "Working on", value: "[Your job], plus freelance websites" },
-    { label: "Off the clock", value: "Games, and coding for fun" },
+    { label: "Interests", value: "Game development and personal projects" },
   ],
 
   journeyIntro: "From playing games to building software for real shops and clubs.",
