@@ -6,17 +6,12 @@ function el(tag, props = {}, ...children) {
   return node;
 }
 
-// Plain text, with [bracketed] parts marked as placeholders.
-function text(str) {
-  const frag = document.createDocumentFragment();
-  for (const part of str.split(/(\[[^\]]*\])/)) {
-    if (part) frag.append(part[0] === "[" ? el("span", { className: "todo", textContent: part }) : part);
-  }
-  return frag;
-}
+// Unfinished content has [brackets] in it and stays off the page.
+const ready = (str) => !str.includes("[");
 
 /* Projects */
 
+const PROJECTS = CONTENT.projects.filter((p) => ready(p.title));
 const TYPES = { all: "All", web: "Web apps", game: "Game dev", ai: "AI" };
 
 // Until a project has a screenshot, its cover is a contour map drawn from its position in the list.
@@ -42,15 +37,17 @@ function cover(project) {
   return box;
 }
 
+const details = (p) => [["Problem", p.problem], ["What I built", p.built], ["What I learned", p.learned], ["Stack", p.stack]]
+  .filter(([, value]) => ready(value));
+
 function openProject(p) {
   $("detail-cover").className = `detail-cover ${palette(p)}`;
   $("detail-cover").replaceChildren(cover(p));
-  $("detail-meta").replaceChildren(text(`${TYPES[p.type]}, ${p.year}`));
-  $("detail-title").replaceChildren(text(p.title));
-  $("detail-summary").replaceChildren(text(p.summary));
+  $("detail-meta").replaceChildren([TYPES[p.type], p.year].filter(ready).join(", "));
+  $("detail-title").replaceChildren(p.title);
+  $("detail-summary").replaceChildren(p.summary);
   $("detail-facts").replaceChildren(
-    ...[["Problem", p.problem], ["What I built", p.built], ["What I learned", p.learned], ["Stack", p.stack]]
-      .map(([k, v]) => el("div", {}, el("dt", { textContent: k }), el("dd", {}, text(v))))
+    ...details(p).map(([k, v]) => el("div", {}, el("dt", { textContent: k }), el("dd", {}, v)))
   );
   $("detail-links").replaceChildren(
     ...[[p.type === "game" ? "Play it" : "Open the app", p.live, "btn primary"], ["View code", p.code, "btn"]]
@@ -64,18 +61,22 @@ function openProject(p) {
 function showProjects(type) {
   for (const b of $("filters").children) b.setAttribute("aria-pressed", b.value === type);
   $("cards").replaceChildren(
-    ...CONTENT.projects.filter((p) => type === "all" || p.type === type).map((p, i) => {
-      const open = el("button", { type: "button", onclick: () => openProject(p) }, text(p.title));
-      open.setAttribute("aria-haspopup", "dialog");
-      const plus = el("span", { className: "plus" });
-      plus.setAttribute("aria-hidden", "true");
+    ...PROJECTS.filter((p) => type === "all" || p.type === type).map((p, i) => {
+      // With no details to show yet, the card is not a button.
+      const more = details(p).length > 0;
+      const open = more ? el("button", { type: "button", onclick: () => openProject(p) }, p.title) : p.title;
+      const plus = more ? el("span", { className: "plus" }) : "";
+      if (more) {
+        open.setAttribute("aria-haspopup", "dialog");
+        plus.setAttribute("aria-hidden", "true");
+      }
       const card = el("article", { className: "card" },
         el("div", { className: `card-face ${palette(p)}` },
           cover(p),
           el("div", { className: "card-text" },
-            el("p", { className: "meta" }, text(`${TYPES[p.type]}, ${p.stack}`)),
+            el("p", { className: "meta" }, [TYPES[p.type], p.year, p.stack].filter(ready).join(", ")),
             el("h3", {}, open),
-            el("p", {}, text(p.summary))),
+            el("p", {}, p.summary)),
           plus));
       card.style.setProperty("--i", i);
       return card;
@@ -85,7 +86,7 @@ function showProjects(type) {
 }
 
 for (const [value, label] of Object.entries(TYPES)) {
-  const count = CONTENT.projects.filter((p) => value === "all" || p.type === value).length;
+  const count = PROJECTS.filter((p) => value === "all" || p.type === value).length;
   $("filters").append(el("button", {
     type: "button", value,
     onclick: () => showProjects(value),
@@ -98,11 +99,15 @@ $("detail").addEventListener("click", (e) => { if (e.target === $("detail")) $("
 
 /* About, skills, journey, contact */
 
-$("story").append(...CONTENT.story.map((s) => el("p", {}, text(s))));
+$("story").append(...CONTENT.story.map((s) => el("p", {}, s)));
 $("facts").append(...CONTENT.facts.map((f) =>
-  el("div", {}, el("dt", { textContent: f.label }), el("dd", {}, text(f.value)))));
+  el("div", {}, el("dt", { textContent: f.label }), el("dd", {}, f.value))));
 
-for (const node of document.querySelectorAll("[data-text]")) node.append(text(CONTENT[node.dataset.text]));
+for (const node of document.querySelectorAll("[data-text]")) {
+  const value = CONTENT[node.dataset.text];
+  if (ready(value)) node.append(value);
+  else node.parentElement.remove();
+}
 
 $("matrix").tHead.append(el("tr", {},
   el("th", { scope: "col" }, el("span", { className: "sr", textContent: "Skill" })),
@@ -115,13 +120,11 @@ $("matrix").tBodies[0].append(...CONTENT.skills.map((s) => el("tr", {},
   }))));
 
 $("steps").append(...CONTENT.steps.map((s) =>
-  el("li", {}, el("span", { className: "plot yes" }), el("span", { className: "when" }, text(s.when)), el("p", {}, text(s.what)))));
+  el("li", {}, el("span", { className: "plot yes" }), el("span", { className: "when" }, s.when), el("p", {}, s.what))));
 
-$("email").append(CONTENT.email.startsWith("[")
-  ? text(CONTENT.email)
-  : el("a", { href: `mailto:${CONTENT.email}`, textContent: CONTENT.email }));
+$("email").append(el("a", { href: `mailto:${CONTENT.email}`, textContent: CONTENT.email }));
 $("links").append(...CONTENT.links.map((l) =>
-  el("li", {}, l.url ? el("a", { href: l.url, textContent: l.label }) : text(`[${l.label} link]`))));
+  el("li", {}, el("a", { href: l.url, textContent: l.label }))));
 
 /* Bali time sets the clock and the sky, until the visitor clicks the sun */
 

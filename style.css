@@ -47,9 +47,9 @@
 * { box-sizing: border-box; margin: 0; }
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
 html:has(dialog[open]) { overflow: hidden; }
-body { overflow-x: clip; background: var(--page); color: var(--ink); font: 400 17px/28px "Familjen Grotesk", system-ui, sans-serif; }
-h1, h2, h3 { font-weight: 500; text-wrap: balance; }
-h1 { margin-left: -0.05em; font-size: clamp(88px, 11.4vw, 176px); line-height: 0.9; letter-spacing: -0.045em; }
+body { overflow-x: clip; background: var(--page); color: var(--ink); font: 500 17px/28px "Schibsted Grotesk", system-ui, sans-serif; }
+h1, h2, h3 { font-weight: 800; text-wrap: balance; }
+h1 { margin-left: -0.05em; max-width: 5em; font-size: min(9.4vw, 17.5svh, 150px); line-height: 0.92; letter-spacing: -0.045em; }
 h2 { font-size: clamp(48px, 7vw, 96px); line-height: 1; letter-spacing: -0.03em; }
 h3 { font-size: clamp(36px, 5vw, 68px); line-height: 1.02; letter-spacing: -0.02em; }
 a { color: inherit; }
@@ -64,13 +64,12 @@ section[id] { scroll-margin-top: 24px; }
 .skip:focus { top: 12px; }
 .meta { font-size: 15px; line-height: 20px; color: var(--muted); }
 .lede { margin-top: 24px; max-width: 36ch; font-size: 20px; line-height: 30px; color: var(--second); }
-.todo { color: var(--muted); text-decoration: underline dashed 1px; text-underline-offset: 4px; }
 
 .bar { position: fixed; inset: 0 0 auto; z-index: 5; color: var(--on-sky); transition: transform 300ms var(--ease), background-color 300ms var(--ease); }
 .bar .wrap { display: flex; align-items: center; justify-content: space-between; height: 72px; }
 .bar.solid { background: var(--page); color: var(--ink); }
 .bar.away:not(:focus-within) { transform: translateY(-100%); }
-.name { font-size: 20px; font-weight: 600; text-decoration: none; }
+.name { font-size: 20px; font-weight: 800; text-decoration: none; }
 nav { display: flex; gap: 32px; }
 nav a { font-size: 16px; line-height: 44px; text-decoration: none; }
 nav a:hover, nav a[aria-current] { text-decoration: underline 1px; text-underline-offset: 6px; }
@@ -92,14 +91,14 @@ nav a:hover, nav a[aria-current] { text-decoration: underline 1px; text-underlin
 [data-sky="night"] .stars { opacity: 0.85; }
 .sun { left: 47%; top: 13%; width: 88px; height: 88px; border: 0; border-radius: 50%; background: var(--orb); transform: translateY(calc(var(--p) * 62svh)); }
 .sun:focus-visible { outline-color: var(--on-sky); }
-.clouds { left: -10%; top: 6%; width: 120%; height: 46%; fill: var(--cloud); opacity: 0.8; transform: translate(calc(var(--p) * -9%), calc(var(--p) * -6svh)); }
+.clouds { left: -10%; top: 6%; width: 120%; height: 46%; overflow: visible; fill: var(--cloud); opacity: 0.8; transform: translate(calc(var(--p) * -9%), calc(var(--p) * -6svh)); }
 [data-sky="night"] .clouds { opacity: 0.35; }
 .far { left: 0; bottom: 22%; width: 100%; height: 46%; overflow: visible; fill: var(--far); transform: translateY(calc(var(--p) * -5svh)); }
 .mid { left: 0; bottom: 2%; width: 100%; height: 48%; transform: translateY(calc(var(--p) * -18svh)); }
 .mid path { fill: color-mix(in oklab, var(--mid), var(--ground) calc(var(--j) * 11%)); }
-.intro { left: 0; right: 0; top: 17%; pointer-events: none; opacity: calc(1 - var(--p) * 2.4); transform: translateY(calc(var(--p) * -26svh)); }
+.intro { left: 0; right: 0; top: 14%; pointer-events: none; opacity: calc(1 - var(--p) * 2.4); transform: translateY(calc(var(--p) * -26svh)); }
 .hero.left .intro, .hero.left .sun { visibility: hidden; }
-.intro p { text-wrap: pretty; margin: 32px 0; max-width: 27ch; font-size: 24px; line-height: 34px; }
+.intro p { text-wrap: pretty; margin: 24px 0 28px; max-width: 30ch; font-size: 20px; line-height: 30px; }
 .intro .btn { pointer-events: auto; }
 .intro .btn.primary { background: var(--on-sky); border-color: transparent; color: var(--off-sky); }
 .intro .btn.primary:hover { background: color-mix(in srgb, var(--on-sky), var(--off-sky) 14%); }
@@ -146,7 +145,6 @@ nav a:hover, nav a[aria-current] { text-decoration: underline 1px; text-underlin
 .story p + p { margin-top: 20px; }
 .facts { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 40px; margin-top: 48px; }
 .facts dt { color: #b5c9bd; }
-.about .todo { color: inherit; }
 .projects { position: relative; margin-top: -1px; padding-block: 96px 64px; background: var(--ground); color: #eef4f0; }
 .projects :focus-visible { outline-color: #fff; }
 .head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 40px; }
@@ -173,11 +171,10 @@ nav a:hover, nav a[aria-current] { text-decoration: underline 1px; text-underlin
 .card-text { position: absolute; left: 40px; bottom: 40px; width: min(44%, 520px); }
 .card-text > * + * { margin-top: 12px; }
 .card .meta { color: #fff; }
-.card h3 button { padding: 0; border: 0; background: none; font-weight: 500; text-align: left; letter-spacing: inherit; }
+.card h3 button { padding: 0; border: 0; background: none; font-weight: inherit; text-align: left; letter-spacing: inherit; }
 .card h3 button::after { content: ""; position: absolute; z-index: 1; inset: calc(-1 * 74svh) -100vw -40px -40px; }
 .card h3 button:focus-visible { outline: none; }
 .card-face:has(button:focus-visible) { outline: 3px solid #fff; outline-offset: 4px; }
-.card .todo, .detail-cover .todo { color: inherit; }
 .plus { position: absolute; right: 32px; bottom: 32px; width: 56px; height: 56px; border-radius: 50%; background: linear-gradient(var(--ink) 0 0) 50% / 18px 1.5px no-repeat, linear-gradient(var(--ink) 0 0) 50% / 1.5px 18px no-repeat, #fff; transition: transform 300ms var(--ease); }
 .card:hover .plus { transform: rotate(90deg); }
 
@@ -194,7 +191,7 @@ table { width: 100%; border-collapse: collapse; }
 th { font-weight: 400; text-align: left; }
 thead th { padding-bottom: 12px; font-size: 15px; line-height: 20px; color: var(--muted); }
 table { margin-top: 48px; }
-tbody th { font-size: clamp(20px, 2.6vw, 34px); letter-spacing: -0.01em; font-weight: 500; }
+tbody th { font-size: clamp(20px, 2.6vw, 34px); letter-spacing: -0.02em; font-weight: 800; }
 tbody tr { height: 80px; border-top: 1px solid var(--line); }
 td, thead th:not(:first-child) { width: 17%; text-align: center; }
 /* A paddy: pale when the skill does not cover it, soil until the water arrives, then it reflects the sky. */
@@ -221,7 +218,7 @@ dd { margin: 4px 0 0; }
 .steps li.reached { opacity: 1; }
 .steps .plot { position: absolute; top: calc(50% - 34px); left: 8px; width: 136px; height: 68px; }
 .steps li:nth-child(even) .plot { left: 96px; }
-.when { font-size: 17px; font-weight: 500; font-variant-numeric: tabular-nums; }
+.when { font-size: 20px; font-weight: 800; font-variant-numeric: tabular-nums; }
 .steps p { font-size: clamp(20px, 2vw, 26px); line-height: 1.35; max-width: 26ch; }
 
 .contact { position: relative; min-height: 100svh; display: grid; background: linear-gradient(var(--deep-1), var(--deep-2) 28%, var(--deep-3)); color: #fff; }
@@ -233,7 +230,6 @@ dd { margin: 4px 0 0; }
 .email { margin-top: 32px; font-size: clamp(20px, 2.4vw, 28px); line-height: 1.4; overflow-wrap: anywhere; }
 .contact a { text-underline-offset: 6px; text-decoration-thickness: 1px; }
 .contact a:hover { text-decoration-thickness: 2px; }
-.contact .todo { color: inherit; }
 .contact :focus-visible { outline-color: #fff; }
 .contact-foot { display: flex; flex-wrap: wrap; gap: 16px 40px; margin-top: auto; padding-top: 64px; font-size: 16px; font-variant-numeric: tabular-nums; }
 .contact-foot ul { display: flex; gap: 24px; }
@@ -256,7 +252,8 @@ dialog[open] { animation: rise 300ms var(--ease); }
 
 @media (max-width: 900px) {
   :root { --stage: max(100svh, 740px); }
-  .intro { top: 88px; }
+  .intro { top: 80px; }
+  h1 { font-size: min(18vw, 104px); }
   .intro p { margin: 20px 0 24px; max-width: 32ch; font-size: 18px; line-height: 26px; }
   .sun { left: auto; right: 24px; top: 36%; width: 56px; height: 56px; }
   #board { right: 50%; margin-right: calc(min(100vw - 24px, 52svh) / -2); width: min(100vw - 24px, 52svh); bottom: 15%; }
@@ -272,9 +269,9 @@ dialog[open] { animation: rise 300ms var(--ease); }
 @media (max-width: 560px) {
   .wrap { width: calc(100% - 40px); }
   .bar .wrap { height: 64px; }
-  .wide { display: none; }
-  nav { gap: 11px; }
-  nav a { font-size: 14px; }
+  .name { width: min-content; font-size: 15px; line-height: 16px; }
+  nav { gap: 9px; }
+  nav a { font-size: 13px; }
   .filters { margin-left: -10px; }
   .filters button { padding: 0 10px; font-size: 15px; }
   .filters span { margin-left: 5px; }

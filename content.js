@@ -1,5 +1,5 @@
 // Everything you need to fill in lives here.
-// Text inside [square brackets] shows on the page as a marked placeholder.
+// Anything that still has [square brackets] in it stays hidden on the page until you replace them.
 
 const CONTENT = {
   email: "michaeldarren18@gmail.com",
@@ -30,7 +30,7 @@ const CONTENT = {
   ],
 
   gameTools: "[engine and language]",
-  aiFocus: "Hate speech detection on Instagram, with [model and tools]",
+  aiFocus: "Hate speech detection on Instagram",
 
   layers: ["Server", "Database", "Interface", "Offline"],
   skills: [
@@ -46,7 +46,7 @@ const CONTENT = {
   // Leave live or code empty to hide that button.
   projects: [
     { type: "web", title: "Toko Trijaya", summary: "Stock and checkout system for a garment accessories shop", year: "2025", stack: "Laravel, MySQL, PWA", problem: "Small shops that track stock and sales by hand end up with wrong counts and no clear view of their cash.", built: "Checkout, stock by type, color and unit, purchases and returns, refunds, daily and monthly reports, and WhatsApp notifications. It installs on a phone as an app.", learned: "[The hardest part and how you solved it]", image: "", live: "", code: "https://github.com/Heghkerr/toko_trijaya" },
-    { type: "game", title: "Space shooter", summary: "[What the player does, in one line]", year: "2024", stack: "[Engine]", problem: "[The idea you wanted to test]", built: "[Mechanics, art, sound: which parts were yours]", learned: "[The hardest part and how you solved it]", image: "", live: "", code: "" },
+    { type: "game", title: "Space shooter", summary: "A space shooter game I made at university", year: "2024", stack: "[Engine]", problem: "[The idea you wanted to test]", built: "[Mechanics, art, sound: which parts were yours]", learned: "[The hardest part and how you solved it]", image: "", live: "", code: "" },
     { type: "web", title: "Badminton club admin", summary: "Arranges fair matches and tracks who has played and paid", year: "2025", stack: "Laravel, MySQL", problem: "Running a session by hand means some people play too often, others wait, and payments get lost.", built: "Player suggestions for each match, play counts per session, member and visitor fees, and income tracking.", learned: "[The hardest part and how you solved it]", image: "", live: "", code: "https://github.com/Heghkerr/badminton-admin" },
     { type: "ai", title: "Hate speech detection", summary: "Finds hate speech on Instagram", year: "[Year]", stack: "[Model and tools]", problem: "[Why you chose this problem]", built: "[Data, model, result: which parts were yours]", learned: "[The hardest part and how you solved it]", image: "", live: "", code: "" },
     { type: "web", title: "[Next website]", summary: "[What it does and who uses it, in one line]", year: "[Year]", stack: "[Stack]", problem: "[What was not working before]", built: "[What you built and which parts were yours]", learned: "[The hardest part and how you solved it]", image: "", live: "", code: "" },
