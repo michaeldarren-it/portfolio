@@ -14,12 +14,11 @@ const ready = (str) => !str.includes("[");
 const PROJECTS = CONTENT.projects.filter((p) => ready(p.title));
 const TYPES = { all: "All", web: "Web apps", game: "Game dev", ai: "AI" };
 
-// Until a project has a screenshot, its cover is a contour map drawn from its position in the list.
+// Every cover is a contour map drawn from the project's position in the list. A screenshot sits on top of it.
 const PALETTES = ["blue", "coral", "gold", "rice"];
 const palette = (project) => PALETTES[CONTENT.projects.indexOf(project) % PALETTES.length];
 
 function cover(project) {
-  if (project.image) return el("img", { src: project.image, alt: "", loading: "lazy" });
   const seed = CONTENT.projects.indexOf(project) * 1.9 + 1;
   const cy = 200 + Math.cos(seed * 1.7) * 24;
   let rings = "";
@@ -34,13 +33,24 @@ function cover(project) {
   }
   const box = el("div", { className: "contours" });
   box.innerHTML = `<svg viewBox="0 0 800 400" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">${rings}</svg>`;
+  if (project.image) box.append(el("img", { src: project.image, width: 1440, height: 900, loading: "lazy", alt: `${project.title} screen with sample data` }));
   return box;
 }
 
 const details = (p) => [["Problem", p.problem], ["What I built", p.built], ["What I learned", p.learned], ["Stack", p.stack]]
   .filter(([, value]) => ready(value));
 
+// The address keeps the open project and the filter, so both can be shared as links.
+const slug = (p) => p.title.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+function remember(key, value) {
+  const url = new URL(location);
+  if (value) url.searchParams.set(key, value);
+  else url.searchParams.delete(key);
+  history.replaceState(history.state, "", url);
+}
+
 function openProject(p) {
+  remember("project", slug(p));
   $("detail-cover").className = `detail-cover ${palette(p)}`;
   $("detail-cover").replaceChildren(cover(p));
   $("detail-meta").replaceChildren([TYPES[p.type], p.year].filter(ready).join(", "));
@@ -89,10 +99,14 @@ for (const [value, label] of Object.entries(TYPES)) {
   const count = PROJECTS.filter((p) => value === "all" || p.type === value).length;
   $("filters").append(el("button", {
     type: "button", value,
-    onclick: () => showProjects(value),
+    onclick: () => { remember("show", value === "all" ? "" : value); showProjects(value); },
   }, label, el("span", { textContent: count })));
 }
-showProjects("all");
+const asked = new URLSearchParams(location.search);
+showProjects(Object.hasOwn(TYPES, asked.get("show") ?? "") ? asked.get("show") : "all");
+const linked = PROJECTS.find((p) => slug(p) === asked.get("project") && details(p).length);
+if (linked) openProject(linked);
+$("detail").addEventListener("close", () => remember("project", ""));
 
 // A click on the dialog element itself is a click on the backdrop.
 $("detail").addEventListener("click", (e) => { if (e.target === $("detail")) $("detail").close(); });
@@ -134,6 +148,7 @@ let picked = false;
 function setSky(name) {
   if (document.documentElement.dataset.sky === name) return;
   document.documentElement.dataset.sky = name;
+  document.querySelector('meta[name="theme-color"]').content = getComputedStyle(document.documentElement).getPropertyValue("--sky-a").trim();
   dispatchEvent(new Event("sky"));
 }
 

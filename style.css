@@ -52,13 +52,14 @@ h1, h2, h3 { font-weight: 800; text-wrap: balance; }
 h1 { margin-left: -0.05em; max-width: 5em; font-size: min(9.4vw, 17.5svh, 150px); line-height: 0.92; letter-spacing: -0.045em; }
 h2 { font-size: clamp(48px, 7vw, 96px); line-height: 1; letter-spacing: -0.03em; }
 h3 { font-size: clamp(36px, 5vw, 68px); line-height: 1.02; letter-spacing: -0.02em; }
+a, button, .tile { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
 a { color: inherit; }
 button { font: inherit; color: inherit; cursor: pointer; }
 ul, ol { list-style: none; padding: 0; }
 :focus-visible { outline: 2px solid var(--paddy); outline-offset: 3px; }
 section[id] { scroll-margin-top: 24px; }
 
-.wrap { width: min(1280px, 100% - 64px); margin-inline: auto; }
+.wrap { width: min(1280px, 100% - max(64px, 2 * env(safe-area-inset-left), 2 * env(safe-area-inset-right))); margin-inline: auto; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .skip { position: absolute; left: 16px; top: -64px; z-index: 6; padding: 8px 16px; background: var(--ink); color: #fff; border-radius: 8px; }
 .skip:focus { top: 12px; }
@@ -131,7 +132,7 @@ nav a:hover, nav a[aria-current] { text-decoration: underline 1px; text-underlin
 .turner { transition: transform 300ms var(--ease); }
 .strata { fill: none; stroke: rgb(0 0 0 / 0.12); stroke-width: 1.5; }
 @keyframes grow { from { opacity: 0; transform: translateY(140px); } }
-.tile { animation: grow 800ms var(--ease) calc(var(--o) * 70ms) backwards; cursor: pointer; outline: none; -webkit-tap-highlight-color: transparent; }
+.tile { animation: grow 800ms var(--ease) calc(var(--o) * 70ms) backwards; cursor: pointer; outline: none; }
 .focus { fill: none; stroke: transparent; stroke-width: 4; }
 .tile:hover .focus { stroke: rgb(255 255 255 / 0.55); }
 .tile:focus-visible .focus { stroke: #fff; stroke-width: 6; }
@@ -164,18 +165,19 @@ nav a:hover, nav a[aria-current] { text-decoration: underline 1px; text-underlin
 .card-face { position: relative; height: clamp(420px, 74svh, 660px); overflow: hidden; border-radius: 24px; background: var(--low); color: #fff; box-shadow: 0 -8px 32px rgb(6 24 17 / 0.28); transform: scale(calc(1 - var(--q, 0) * 0.05)); transform-origin: 50% 0; }
 .card-face::after { content: ""; position: absolute; inset: 0; background: #0b241a; opacity: calc(var(--q, 0) * 0.5); pointer-events: none; }
 .contours { background: var(--low); }
-.contours, .contours svg, .card img { display: block; width: 100%; height: 100%; }
-.card img { object-fit: cover; mask-image: linear-gradient(90deg, rgb(0 0 0 / 0.15) 30%, #000 65%); }
-.card .contours, .card img { position: absolute; inset: 0; }
+.contours, .contours svg { display: block; width: 100%; height: 100%; }
+.card .contours { position: absolute; inset: 0; }
+/* The screenshot rises out of the bottom edge of the card as it scrolls in. */
+.contours img { position: absolute; left: 46%; top: 72px; width: auto; height: calc(100% - 32px); max-width: none; border-radius: 12px; box-shadow: 0 16px 48px rgb(6 24 17 / 0.4); transform: translateY(calc((1 - min(1, var(--s, 1) * 1.4)) * 96px)); }
 .ring { fill: color-mix(in oklab, var(--low), var(--high) var(--mix)); stroke: rgb(255 255 255 / 0.28); stroke-width: 1.2; transform: translate(calc(var(--mx, 0) * var(--lift) * 7px), calc((var(--my, 0) * 6px + (0.5 - var(--s, 0.5)) * 14px) * var(--lift))); transition: transform 300ms var(--ease); }
-.card-text { position: absolute; left: 40px; bottom: 40px; width: min(44%, 520px); }
+.card-text { position: absolute; left: 40px; bottom: 40px; width: min(40%, 480px); }
 .card-text > * + * { margin-top: 12px; }
 .card .meta { color: #fff; }
 .card h3 button { padding: 0; border: 0; background: none; font-weight: inherit; text-align: left; letter-spacing: inherit; }
 .card h3 button::after { content: ""; position: absolute; z-index: 1; inset: calc(-1 * 74svh) -100vw -40px -40px; }
 .card h3 button:focus-visible { outline: none; }
 .card-face:has(button:focus-visible) { outline: 3px solid #fff; outline-offset: 4px; }
-.plus { position: absolute; right: 32px; bottom: 32px; width: 56px; height: 56px; border-radius: 50%; background: linear-gradient(var(--ink) 0 0) 50% / 18px 1.5px no-repeat, linear-gradient(var(--ink) 0 0) 50% / 1.5px 18px no-repeat, #fff; transition: transform 300ms var(--ease); }
+.plus { position: absolute; right: 32px; bottom: 32px; width: 56px; height: 56px; border-radius: 50%; background: linear-gradient(#fff 0 0) 50% / 18px 1.5px no-repeat, linear-gradient(#fff 0 0) 50% / 1.5px 18px no-repeat, var(--ink); transition: transform 300ms var(--ease); }
 .card:hover .plus { transform: rotate(90deg); }
 
 /* Four terraces that spread apart as they scroll in. --e runs from 0 to 1. */
@@ -238,7 +240,9 @@ dialog { width: min(760px, 100% - 32px); max-height: min(860px, 100dvh - 32px); 
 dialog::backdrop { background: rgb(19 33 28 / 0.6); }
 dialog[open] { animation: rise 300ms var(--ease); }
 @keyframes rise { from { opacity: 0; transform: translateY(12px); } }
-.detail-cover .contours, .detail-cover img { display: block; width: 100%; height: 240px; object-fit: cover; }
+.detail-cover .contours { position: relative; height: 240px; overflow: hidden; }
+.detail-cover .contours:has(img) { height: auto; aspect-ratio: 16 / 9; }
+.detail-cover img { inset: 32px 40px auto; width: calc(100% - 80px); height: auto; transform: none; }
 .close { position: absolute; top: 16px; right: 16px; display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 10px; background: var(--surface); }
 .close:hover { background: var(--raised); }
 .detail-body { padding: 32px; }
@@ -250,6 +254,11 @@ dialog[open] { animation: rise 300ms var(--ease); }
 #detail-facts dd { margin: 0; }
 #detail-links:not(:empty) { margin-top: 24px; }
 
+/* Short windows: a smaller name keeps the buttons above the hill. */
+@media (min-width: 901px) and (max-height: 700px) {
+  h1 { font-size: min(9.4vw, 14svh); }
+  .intro p { margin: 12px 0 16px; }
+}
 @media (max-width: 900px) {
   :root { --stage: max(100svh, 740px); }
   .intro { top: 80px; }
@@ -280,7 +289,8 @@ dialog[open] { animation: rise 300ms var(--ease); }
   .head { margin-bottom: 24px; }
   .card { top: calc(16px + var(--i) * 12px); }
   .card-face { height: clamp(420px, 70svh, 560px); border-radius: 20px; }
-  .card .contours, .card img { height: 66%; mask-image: linear-gradient(#000 70%, transparent); }
+  .card .contours { height: 66%; mask-image: linear-gradient(#000 80%, transparent); }
+  .card .contours img { left: 24px; top: 28px; height: 100%; }
   .card-text { left: 24px; bottom: 24px; width: calc(100% - 48px); }
   .card h3 button::after { inset: -74svh -24px -24px; }
   .plus { right: 20px; top: 20px; width: 44px; height: 44px; }
@@ -295,7 +305,8 @@ dialog[open] { animation: rise 300ms var(--ease); }
   .steps .plot { top: calc(50% - 22px); left: 0; width: 88px; height: 44px; }
   .steps li:nth-child(even) .plot { left: 32px; }
   .detail-body { padding: 24px; }
-  .detail-cover .contours, .detail-cover img { height: 160px; }
+  .detail-cover .contours { height: 160px; }
+  .detail-cover img { inset: 24px 20px auto; width: calc(100% - 40px); }
   #detail-facts div { grid-template-columns: 1fr; gap: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
