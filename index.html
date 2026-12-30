@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Michael Darren Sutawijaya, web and game developer</title>
+<meta name="description" content="Michael Darren Sutawijaya builds web apps and games from Bali. His story, projects and skills.">
+<meta name="theme-color" content="#f1f5f3">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 6 30 15 16 24 2 15z' fill='%232c6a3f'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#projects">Skip to projects</a>
+
+<header class="bar" id="bar">
+  <div class="wrap">
+    <a class="name" href="#top"><span class="wide">Michael </span>Darren<span class="wide"> Sutawijaya</span></a>
+    <nav aria-label="Main">
+      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#journey">Journey</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero" id="hero">
+    <div class="stage">
+      <svg class="stars" id="stars" viewBox="0 0 1440 500" preserveAspectRatio="xMidYMin slice" aria-hidden="true"></svg>
+      <button class="sun" id="sun" type="button" aria-label="Change the time of day" title="Change the time of day"></button>
+      <svg class="clouds" viewBox="0 0 1440 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <g filter="url(#haze)"><ellipse cx="620" cy="150" rx="190" ry="15"/><ellipse cx="700" cy="132" rx="96" ry="19"/><ellipse cx="1240" cy="92" rx="170" ry="13"/><ellipse cx="1180" cy="76" rx="80" ry="16"/><ellipse cx="150" cy="60" rx="180" ry="12"/></g>
+        <defs><filter id="haze" x="-20%" y="-80%" width="140%" height="260%"><feGaussianBlur stdDeviation="8"/></filter></defs>
+      </svg>
+      <svg class="far" viewBox="0 0 1440 400" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+        <path d="M0 400V302C180 292 300 250 410 196C510 146 580 66 628 42L652 48L680 38C736 62 800 150 900 206C1040 272 1240 280 1440 300V400Z"/>
+      </svg>
+      <svg class="mid" id="mid" viewBox="0 0 1440 400" preserveAspectRatio="none" aria-hidden="true"></svg>
+
+      <div class="wrap intro">
+        <h1>Darren</h1>
+        <p>I got into IT because I like playing games. Now I build web apps and games from Bali</p>
+        <div class="actions">
+          <a class="btn primary" href="#about">About me</a>
+          <a class="btn" href="#projects">See projects</a>
+        </div>
+      </div>
+
+      <svg id="board" viewBox="-330 -125 660 571" role="group" aria-label="Terrace puzzle. Arrow keys move between terraces, Enter turns a channel."></svg>
+
+      <div class="ground">
+        <svg class="ground-edge" viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 101V22C160 4 300 14 460 48C600 78 760 92 940 90C1140 88 1290 74 1440 34V101Z"/></svg>
+        <svg class="palms" id="palms" viewBox="0 0 400 260" aria-hidden="true"></svg>
+        <div class="wrap puzzle-foot">
+          <p><span id="score" role="status"></span><span id="hint">Turn the channels. Water only runs downhill</span></p>
+          <button class="btn small" id="again" type="button">New hillside</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="about" id="about">
+    <div class="wrap">
+      <img src="img/darren.webp" width="832" height="1040" alt="Darren, smiling, in a black suit and tie">
+      <div>
+        <h2>About me</h2>
+        <div class="story" id="story"></div>
+        <dl class="facts" id="facts"></dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="projects" id="projects">
+    <div class="wrap">
+      <div class="head">
+        <h2>Projects</h2>
+        <div class="filters" id="filters" role="group" aria-label="Filter projects"></div>
+      </div>
+      <div class="cards" id="cards"></div>
+    </div>
+  </section>
+
+  <div class="edge" id="edge" aria-hidden="true">
+    <svg viewBox="0 0 1440 320" preserveAspectRatio="none">
+      <path style="--n:3" d="M0 60C260 10 420 120 700 96C980 72 1180 10 1440 70V640H0Z"/>
+      <path style="--n:2" d="M0 128C220 90 460 190 740 160C1000 132 1220 86 1440 140V640H0Z"/>
+      <path style="--n:1" d="M0 196C300 150 500 250 780 222C1040 196 1200 160 1440 208V640H0Z"/>
+      <path style="--n:0" d="M0 262C260 226 520 306 800 284C1080 262 1240 232 1440 270V640H0Z"/>
+    </svg>
+  </div>
+
+  <section class="wrap" id="skills">
+    <h2>Skills</h2>
+    <p class="lede">What I work with, and which part of an app each one covers</p>
+    <table id="matrix">
+      <thead></thead>
+      <tbody></tbody>
+    </table>
+    <dl class="also">
+      <div><dt>Game development</dt><dd data-text="gameTools"></dd></div>
+      <div><dt>AI</dt><dd data-text="aiFocus"></dd></div>
+    </dl>
+  </section>
+
+  <section class="wrap split" id="journey">
+    <div class="journey-head">
+      <h2>Journey</h2>
+      <p class="lede" data-text="journeyIntro"></p>
+    </div>
+    <div class="course" id="course">
+      <svg id="stream" aria-hidden="true"><path class="bank"/><path class="bed"/><path class="stream"/></svg>
+      <ol class="steps" id="steps"></ol>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <canvas id="water" aria-hidden="true"></canvas>
+    <svg class="shore" viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H1440V46C1200 96 980 20 720 52C440 86 240 30 0 70Z"/></svg>
+    <div class="wrap">
+      <h2>Have a web app or a game to build? Write to me</h2>
+      <p class="email" id="email"></p>
+      <div class="contact-foot">
+        <p>It’s <time id="clock"></time> in Bali (UTC+8)</p>
+        <ul id="links"></ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<dialog id="detail" aria-labelledby="detail-title">
+  <div class="detail-cover" id="detail-cover"></div>
+  <form method="dialog"><button class="close" aria-label="Close project">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+  </button></form>
+  <div class="detail-body">
+    <p class="meta" id="detail-meta"></p>
+    <h2 id="detail-title"></h2>
+    <p class="detail-summary" id="detail-summary"></p>
+    <dl id="detail-facts"></dl>
+    <div class="actions" id="detail-links"></div>
+  </div>
+</dialog>
+
+<script src="content.js"></script>
+<script src="puzzle.js"></script>
+<script src="main.js"></script>
+<script src="scenery.js"></script>
+<script src="scroll.js"></script>
+<script src="water.js"></script>
+</body>
+</html>
