@@ -4,7 +4,7 @@
 const CONTENT = {
   email: "michaeldarren18@gmail.com",
   links: [
-    { label: "GitHub", url: "https://github.com/Heghkerr" },
+    { label: "GitHub", url: "https://github.com/michaeldarren-it" },
     { label: "LinkedIn", url: "https://www.linkedin.com/in/michael-darren-sutawijaya-07a7572b5/" },
   ],
 
