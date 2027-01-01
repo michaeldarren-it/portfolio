@@ -171,7 +171,7 @@ nav a:hover, nav a[aria-current] { text-decoration: underline 1px; text-underlin
 .contours img { position: absolute; left: 46%; top: 72px; width: auto; height: calc(100% - 32px); max-width: none; border-radius: 12px; box-shadow: 0 16px 48px rgb(6 24 17 / 0.4); transform: translateY(calc((1 - min(1, var(--s, 1) * 1.4)) * 96px)); }
 /* A scene fills the card. The shade keeps the text readable whatever the picture does. */
 .scene { background: #14121f; }
-.contours.scene img { inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 78% 50%; border-radius: 0; box-shadow: none; transform: none; }
+.contours.scene img { inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 0 50%; border-radius: 0; box-shadow: none; transform: none; }
 .detail-cover .contours.scene { height: auto; aspect-ratio: 8 / 5; }
 .card .scene::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(16 13 28 / 0.82), rgb(16 13 28 / 0.6) 30%, transparent 58%); }
 .ring { fill: color-mix(in oklab, var(--low), var(--high) var(--mix)); stroke: rgb(255 255 255 / 0.28); stroke-width: 1.2; transform: translate(calc(var(--mx, 0) * var(--lift) * 7px), calc((var(--my, 0) * 6px + (0.5 - var(--s, 0.5)) * 14px) * var(--lift))); transition: transform 300ms var(--ease); }
@@ -297,7 +297,7 @@ dialog[open] { animation: rise 300ms var(--ease); }
   .card .contours { height: 66%; mask-image: linear-gradient(#000 80%, transparent); }
   .card .contours img { left: 24px; top: 28px; height: 100%; }
   .card .contours.scene { height: 78%; }
-  .card .contours.scene img { left: 0; top: 0; }
+  .card .contours.scene img { left: 0; top: 0; object-position: 70% 50%; }
   .card .scene::after { background: linear-gradient(transparent 45%, rgb(20 18 31 / 0.85)); }
   .card-face:has(.scene) { background: #14121f; }
   .card-text { left: 24px; bottom: 24px; width: calc(100% - 48px); }
