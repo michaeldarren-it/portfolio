@@ -10,7 +10,7 @@ const CONTENT = {
 
   story: [
     "I’m a full-stack web developer based in Bali. I studied AI at Petra Christian University from 2021 to 2026. I now work independently: I maintain the websites I built for small businesses and take on freelance projects.",
-    "AI is the field that interests me most, and it is what I studied. I made a plant disease detection project at a plantation, built face recognition for attendance during an internship, and used OCR to read passports. I also love playing games, and that hobby is why I enjoy making them.",
+    "AI is the field that interests me most, and it is what I studied. During my university years, I made a plant disease detection project at a plantation. In my internship, I built face recognition for attendance and a passport reader using OCR. I also love playing games, and that hobby is why I enjoy making them.",
     "I build systems for daily work, from stock and checkout for a shop to match scheduling for a badminton club. I take that seriously. I learn how the work is done before I write code, I check the details, and I finish what I commit to. I have my own team, and I can also handle a project on my own. Either way, I take responsibility for the result.",
   ],
   facts: [
