@@ -15,7 +15,7 @@ const PROJECTS = CONTENT.projects.filter((p) => ready(p.title));
 const TYPES = { all: "All", web: "Web apps", game: "Game dev", ai: "AI" };
 
 // Every cover is a contour map drawn from the project's position in the list. A screenshot sits on top of it.
-// A game with a scene shows its own world instead.
+// A game with a scene shows its own world instead, and an app with a color gets that plain color.
 const PALETTES = ["blue", "coral", "gold", "rice"];
 const palette = (project) => PALETTES[CONTENT.projects.indexOf(project) % PALETTES.length];
 
@@ -34,7 +34,7 @@ function cover(project, scene = project.scene) {
     rings += `<path class="ring" style="--lift:${10 - k};--mix:${Math.round(((10 - k) / 9) ** 2 * 100)}%" d="${d}Z"/>`;
   }
   const box = el("div", { className: "contours" });
-  box.innerHTML = `<svg viewBox="0 0 800 400" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">${rings}</svg>`;
+  if (!project.color) box.innerHTML = `<svg viewBox="0 0 800 400" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">${rings}</svg>`;
   if (project.image) box.append(el("img", { src: project.image, width: 1440, height: 900, loading: "lazy", alt: project.type === "game" ? `${project.title} gameplay` : `${project.title} screen with sample data` }));
   return box;
 }
@@ -54,6 +54,7 @@ function remember(key, value) {
 function openProject(p) {
   remember("project", slug(p));
   $("detail-cover").className = `detail-cover ${palette(p)}`;
+  $("detail-cover").style.setProperty("--low", p.color || "");
   $("detail-cover").replaceChildren(cover(p, p.scene && p.image));
   $("detail-meta").replaceChildren([TYPES[p.type], p.year].filter(ready).join(", "));
   $("detail-title").replaceChildren(p.title);
@@ -91,6 +92,7 @@ function showProjects(type) {
             el("p", {}, p.summary)),
           plus));
       card.style.setProperty("--i", i);
+      card.firstChild.style.setProperty("--low", p.color || "");
       return card;
     })
   );
