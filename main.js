@@ -33,7 +33,7 @@ function cover(project) {
   }
   const box = el("div", { className: "contours" });
   box.innerHTML = `<svg viewBox="0 0 800 400" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">${rings}</svg>`;
-  if (project.image) box.append(el("img", { src: project.image, width: 1440, height: 900, loading: "lazy", alt: `${project.title} screen with sample data` }));
+  if (project.image) box.append(el("img", { src: project.image, width: 1440, height: 900, loading: "lazy", alt: project.type === "game" ? `${project.title} gameplay` : `${project.title} screen with sample data` }));
   return box;
 }
 
