@@ -15,10 +15,12 @@ const PROJECTS = CONTENT.projects.filter((p) => ready(p.title));
 const TYPES = { all: "All", web: "Web apps", game: "Game dev", ai: "AI" };
 
 // Every cover is a contour map drawn from the project's position in the list. A screenshot sits on top of it.
+// A game with a scene shows its own world instead.
 const PALETTES = ["blue", "coral", "gold", "rice"];
 const palette = (project) => PALETTES[CONTENT.projects.indexOf(project) % PALETTES.length];
 
-function cover(project) {
+function cover(project, scene = project.scene) {
+  if (scene) return el("div", { className: "contours scene" }, el("img", { src: scene, loading: "lazy", alt: `${project.title} gameplay` }));
   const seed = CONTENT.projects.indexOf(project) * 1.9 + 1;
   const cy = 200 + Math.cos(seed * 1.7) * 24;
   let rings = "";
@@ -52,7 +54,7 @@ function remember(key, value) {
 function openProject(p) {
   remember("project", slug(p));
   $("detail-cover").className = `detail-cover ${palette(p)}`;
-  $("detail-cover").replaceChildren(cover(p));
+  $("detail-cover").replaceChildren(cover(p, p.scene && p.image));
   $("detail-meta").replaceChildren([TYPES[p.type], p.year].filter(ready).join(", "));
   $("detail-title").replaceChildren(p.title);
   $("detail-summary").replaceChildren(p.summary);
