@@ -10,7 +10,7 @@ const CONTENT = {
 
   story: [
     "I’m a full-stack web developer based in Bali. I studied AI at Petra Christian University from 2021 to 2026. I now work independently: I maintain the websites I built for small businesses and take on freelance projects.",
-    "AI is the field that interests me most. It is what I studied, and I worked on a project that detects hate speech on Instagram.",
+    "AI is the field that interests me most, and it is what I studied.",
     "I build systems for daily work, from stock and checkout for a shop to match scheduling for a badminton club. I take that seriously. I learn how the work is done before I write code, I check the details, and I finish what I commit to. I have my own team, and I can also handle a project on my own. Either way, I take responsibility for the result.",
   ],
   facts: [
