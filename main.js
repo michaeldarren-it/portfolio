@@ -104,7 +104,7 @@ for (const [value, label] of Object.entries(TYPES)) {
   }, label, el("span", { textContent: count })));
 }
 const asked = new URLSearchParams(location.search);
-showProjects(Object.hasOwn(TYPES, asked.get("show") ?? "") ? asked.get("show") : "all");
+showProjects(PROJECTS.some((p) => p.type === asked.get("show")) ? asked.get("show") : "all");
 const linked = PROJECTS.find((p) => slug(p) === asked.get("project") && details(p).length);
 if (linked) openProject(linked);
 $("detail").addEventListener("close", () => remember("project", ""));
