@@ -97,6 +97,7 @@ function showProjects(type) {
 
 for (const [value, label] of Object.entries(TYPES)) {
   const count = PROJECTS.filter((p) => value === "all" || p.type === value).length;
+  if (!count) continue;
   $("filters").append(el("button", {
     type: "button", value,
     onclick: () => { remember("show", value === "all" ? "" : value); showProjects(value); },
